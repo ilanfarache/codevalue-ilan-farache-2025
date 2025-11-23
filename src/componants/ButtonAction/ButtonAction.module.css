@@ -1,0 +1,27 @@
+.button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    color: white;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.add {
+    background-color: #22c55e;
+}
+
+.delete {
+    background-color: #ef4444;
+}
+
+.save {
+    background-color: #3b82f6;
+}

@@ -1,0 +1,62 @@
+.layout {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+}
+
+.header {
+    width: 100%;
+    height: 100px;
+    background: #000;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+    font-size: 28px;
+    font-weight: 700;
+
+}
+
+.mainWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+    background: #f5f5f5
+}
+
+.sidebar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40vw;
+    height: 100%;
+    background: #f0efef;
+    color: white;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    overflow-y: auto;
+
+    animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.sidebarContent {
+    opacity: 1;
+}
