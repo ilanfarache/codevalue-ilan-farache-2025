@@ -4,15 +4,26 @@ import ProductsListHeader from "../../componants/ProductsListHeader/ProductsList
 import { useSelector } from "react-redux";
 import { useDebounce } from "../../hooks/useDebouncedSearch";
 import { sortProducts } from "../../utils/sortProducts";
+import Pagination from "../../componants/Pagination/Pagination";
 
 
 export default function ProductsPage() {
     const products = useSelector((state) => state.product.products);
 
+    const [currentPage, setCurrentPage] = useState(1);
     const [filtered, setFiltered] = useState(products);
-
     const [search, setSearch] = useState("");
     const debouncedSearch = useDebounce(search, 300);
+
+    const itemsPerPage = 5;
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const paginatedProducts = filtered.slice(start, end);
+
+    const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+
 
 
     useEffect(() => {
@@ -47,7 +58,13 @@ export default function ProductsPage() {
                 onSort={handleSort}
             />
 
-            <ProductsList products={filtered} />
+            <ProductsList products={paginatedProducts} />
+
+            <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onChange={setCurrentPage}
+            />
         </div>
 
     );

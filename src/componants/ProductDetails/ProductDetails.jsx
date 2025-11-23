@@ -96,6 +96,10 @@ export default function ProductDetails() {
                     )}
                 </label>
 
+                <span className={styles.creationDate}>
+                    Created on:{product.creationDate}
+                </span>
+
                 <ButtonAction type="save" onClick={handleSave}>
                     Save
                 </ButtonAction>

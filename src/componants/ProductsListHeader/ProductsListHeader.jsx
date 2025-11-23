@@ -28,7 +28,7 @@ export default function ProductsListHeader({ onSearch, onSort }) {
 
             <input
                 type="text"
-                placeholder="search product..."
+                placeholder="search product by name or description..."
                 value={search}
                 onChange={handleSearch}
                 className={styles.search}

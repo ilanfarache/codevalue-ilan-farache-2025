@@ -74,3 +74,10 @@ textarea {
     font-size: 14px;
     margin-top: 4px;
 }
+
+.creationDate {
+    background: #eee;
+    color: #555;
+    cursor: not-allowed;
+
+}
